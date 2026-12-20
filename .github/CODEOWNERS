@@ -1,2 +1,8 @@
 # Default owner for everything in this repository.
 * @MHOOAPI
+
+# Generated data refreshed daily by the Models Sync workflow; no owner
+# review is requested for these two files so bot sync PRs can auto-merge
+# once CI passes. Everything else still requires @MHOOAPI review.
+/backend/internal/store/models_catalog.json
+/backend/internal/store/station_pricing.json
