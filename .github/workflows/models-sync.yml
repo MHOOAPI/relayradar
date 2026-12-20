@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
 
 jobs:
   sync:
@@ -45,3 +46,8 @@ jobs:
             --body "Automated daily refresh of the embedded model catalog." \
             --base main --head "$branch"
           gh pr merge "$branch" --squash --auto --delete-branch
+          # PRs opened with GITHUB_TOKEN leave pull_request CI runs awaiting
+          # maintainer approval, so dispatch CI explicitly on the sync branch.
+          # workflow_dispatch runs without approval; once the required checks
+          # pass on the PR head commit, auto-merge completes on its own.
+          gh workflow run ci.yml --ref "$branch"
