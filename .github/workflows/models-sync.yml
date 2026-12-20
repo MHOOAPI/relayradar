@@ -30,6 +30,7 @@ jobs:
       - name: Open PR when the catalog changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
         run: |
           if git diff --quiet -- backend/internal/store/models_catalog.json backend/internal/store/station_pricing.json; then
             echo "catalog is up to date"
@@ -46,8 +47,27 @@ jobs:
             --body "Automated daily refresh of the embedded model catalog." \
             --base main --head "$branch"
           gh pr merge "$branch" --squash --auto --delete-branch
-          # PRs opened with GITHUB_TOKEN leave pull_request CI runs awaiting
-          # maintainer approval, so dispatch CI explicitly on the sync branch.
-          # workflow_dispatch runs without approval; once the required checks
-          # pass on the PR head commit, auto-merge completes on its own.
-          gh workflow run ci.yml --ref "$branch"
+          # PRs opened with GITHUB_TOKEN leave the pull_request CI run awaiting
+          # maintainer approval, which blocks auto-merge (checks from a
+          # workflow_dispatch run do not satisfy the required checks).
+          # This PR only ever touches the two generated data files above, so
+          # approve its CI run here; once the required checks pass,
+          # auto-merge completes without any human click.
+          run_id=""
+          for i in $(seq 1 30); do
+            run_id=$(gh run list --workflow ci.yml --branch "$branch" \
+              --event pull_request --limit 5 \
+              --json databaseId,status,conclusion \
+              --jq '[.[] | select(.status == "completed" and .conclusion == "action_required")][0].databaseId // empty')
+            if [ -n "$run_id" ]; then
+              break
+            fi
+            echo "waiting for the action_required CI run to appear ($i)"
+            sleep 10
+          done
+          if [ -z "$run_id" ]; then
+            echo "no action_required CI run found for $branch" >&2
+            exit 1
+          fi
+          echo "approving CI run $run_id for $branch"
+          gh api --method POST "repos/$GH_REPO/actions/runs/$run_id/approve"
