@@ -1,0 +1,48 @@
+name: Close Stale Models Sync PRs (one-off)
+
+# One-off cleanup for catalog-sync PRs that piled up while pull_request CI
+# runs were awaiting maintainer approval. Delete this workflow after use.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only list matching PRs, do not close them"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Close stale bot catalog-sync PRs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          numbers=$(gh pr list --state open --limit 100 \
+            --json number,author,headRefName,title \
+            --jq '.[] | select((.author.login == "app/github-actions" or .author.login == "github-actions[bot]") and (.headRefName | startswith("chore/modelsync-")) and .title == "chore(models): sync catalog from OpenRouter") | .number')
+          echo "Matching stale sync PRs:"
+          echo "$numbers"
+          count=$(printf '%s\n' "$numbers" | grep -c . || true)
+          echo "Count: $count (dry_run=$DRY_RUN)"
+          if [ "$count" -gt 40 ]; then
+            echo "Refusing to close more than 40 PRs" >&2
+            exit 1
+          fi
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "Dry run only; nothing closed."
+            exit 0
+          fi
+          for n in $numbers; do
+            echo "Closing #$n"
+            gh pr close "$n" --delete-branch \
+              --comment "Superseded by #221; closing stale catalog-sync PR (auto-sync fix in #222)."
+          done
+          echo "Done."
