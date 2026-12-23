@@ -33,7 +33,7 @@
 .model-spotlight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 14px; }
 .spot-card {
   display: grid; gap: 6px; padding: 12px 13px; border-radius: 10px;
-  border: 1px solid var(--line); background: linear-gradient(180deg, #ffffff, #ffffff);
+  border: 1px solid var(--line); background: linear-gradient(180deg, #0c1218, #090d12);
   color: var(--text); transition: border-color .15s ease, transform .15s ease;
 }
 .spot-card:hover { border-color: var(--line-2); transform: translateY(-1px); }

@@ -5,7 +5,7 @@
 
 ## 1. 当前线上状态
 
-- 版本：**v0.4.0**（全新视觉世界 v3「瑞士年鉴 / Swiss Yearbook」：纯白纸面、Archivo 900 大字、墨色发丝线、信号红；`web/src/styles/swiss.css`；详见 DESIGN.md）
+- 版本：**v0.4.1**（视觉世界 v4「Graphite 极夜石墨」：撤回失败的 v0.4.0 瑞士年鉴；深色回归并精致化——Geist + 500 字重大字、薄荷信号、玻璃面板、软阴影；`web/src/styles/graphite.css`）
 - 仓库：https://github.com/MHOOAPI/relayradar（public，main 受分支保护）
 - 本地栈：`docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`，镜像来自 GHCR
 - 访问：https://localhost/（自签证书）、http://localhost:8088/
