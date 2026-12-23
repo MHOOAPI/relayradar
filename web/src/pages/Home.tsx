@@ -284,6 +284,11 @@ export function Home() {
     [stations],
   );
 
+  const scoredCount = useMemo(
+    () => (stations ?? []).filter((s) => s.rank > 0 && s.rankScore > 0).length,
+    [stations],
+  );
+
   const radarPoints = useMemo(() => {
     const list = (stations ?? [])
       .filter((s) => s.reachability && s.reachability.latencyMs > 0)
@@ -418,7 +423,9 @@ export function Home() {
 
         <div className="hero-board" ref={heroCardRef}>
           <div className="hero-board-head">
-            <span className="mono label">此刻前 5</span>
+            <span className="mono label">
+              {!stations ? '加载中' : scoredCount >= 5 ? '此刻前 5' : scoredCount > 0 ? `已评分 ${scoredCount} / ${stations.length}` : '暂无已评分'}
+            </span>
           </div>
           <ol className="hero-board-list">
             {heroTop.map((s) => (
