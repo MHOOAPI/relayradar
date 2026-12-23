@@ -1,8 +1,9 @@
-.meter { width: 86px; height: 6px; border-radius: 3px; background: #141a22; overflow: hidden; }
-.meter i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #1c8f6b, #2ee6a6); }
+@layer base {
+.meter { width: 86px; height: 6px; border-radius: 3px; background: #ffffff; overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #9c2111, #e5321b); }
 .answer-card { padding: 22px 24px; margin-bottom: 14px; }
 .answer-text { font-size: 13.5px; line-height: 1.9; color: var(--text-2); margin-top: 8px; }
-.answer-text a { color: var(--accent); border-bottom: 1px solid rgba(46, 230, 166, .25); }
+.answer-text a { color: var(--accent); border-bottom: 1px solid rgba(229, 50, 27, .25); }
 .answer-text b { color: var(--text); font-family: var(--mono); }
 .lb-cards { display: none; }
 .lb-card {
@@ -35,3 +36,5 @@
 .drop-cards { display: grid; gap: 8px; padding: 12px; }
 }
 
+
+}

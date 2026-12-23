@@ -1,3 +1,4 @@
+@layer base {
 .picker { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 20px; }
 .pick-check { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--text-3); }
 .compare-table { width: 100%; border-collapse: collapse; }
@@ -27,7 +28,7 @@
 .compare-bar {
   display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
   padding: 10px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  background: #080c10;
+  background: #ffffff;
 }
 .compare-chip {
   display: inline-flex; align-items: center; gap: 7px; font-size: 12px;
@@ -35,7 +36,7 @@
 }
 .compare-chip b { color: var(--text-3); font-size: 10.5px; }
 .compare-chip button {
-  border: 0; background: #121a22; color: var(--text-2); cursor: pointer;
+  border: 0; background: #ffffff; color: var(--text-2); cursor: pointer;
   width: 24px; height: 24px; border-radius: 50%; line-height: 1; font-size: 12px;
 }
 .compare-chip button:hover { color: var(--red); }
@@ -47,7 +48,7 @@
 .mp-list { margin-top: 8px; max-height: 250px; overflow-y: auto; display: grid; gap: 2px; }
 .mp-item { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 9px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text-2); cursor: pointer; font-size: 12.5px; }
 .mp-item small { margin-left: auto; color: var(--text-3); font-size: 10.5px; }
-.mp-item:hover { background: #0d141b; }
+.mp-item:hover { background: #ffffff; }
 .mp-item:disabled { opacity: .35; cursor: not-allowed; }
 .mp-check { color: var(--accent); font-style: normal; }
 .mp-vs { display: flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--text-3); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
@@ -70,7 +71,7 @@
 @media (max-width: 700px) {
 .compare-wrap th:first-child, .compare-wrap td:first-child {
     position: sticky; left: 0; z-index: 2;
-    background: #0a0e13; min-width: 86px; max-width: 92px;
+    background: #ffffff; min-width: 86px; max-width: 92px;
     box-shadow: 1px 0 0 var(--line);
   }
 }
@@ -93,3 +94,5 @@
 .compare-chip button { width: 28px; height: 28px; }
 }
 
+
+}

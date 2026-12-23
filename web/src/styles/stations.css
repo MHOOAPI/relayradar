@@ -1,3 +1,4 @@
+@layer base {
 .health { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
 .health-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: var(--text-3); flex: none; }
 .pay-item { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-2); }
@@ -25,7 +26,7 @@
 .claim-compare {
   display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px;
   border: 1px solid var(--line); border-radius: var(--r-md); padding: 14px 18px; margin-bottom: 12px;
-  background: linear-gradient(180deg, #0b1117, #090d12);
+  background: linear-gradient(180deg, #ffffff, #ffffff);
 }
 .claim-compare-col { display: flex; flex-direction: column; gap: 3px; }
 .claim-compare-col b { font-size: 22px; letter-spacing: -0.02em; }
@@ -51,7 +52,7 @@
 .coverage-btn:hover { color: var(--accent); }
 .modal-backdrop {
   position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center;
-  background: rgba(3, 6, 9, .72); padding: 20px; backdrop-filter: blur(3px);
+  background: rgba(255, 255, 255, .72); padding: 20px; backdrop-filter: blur(3px);
 }
 .coverage-modal {
   width: min(520px, 100%); max-height: 80vh; overflow: auto;
@@ -63,7 +64,7 @@
 .coverage-group { margin-bottom: 14px; }
 .coverage-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .cov-chip { font-size: 10.5px; padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--text-2); }
-.cov-chip.miss { border-color: rgba(255, 93, 93, .28); color: var(--red); }
+.cov-chip.miss { border-color: rgba(207, 44, 26, .28); color: var(--red); }
 .reach-tag { font-size: 10.5px; font-family: var(--mono); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--text-3); }
 .reach-tag.unk { color: var(--text-3); border-color: var(--line-2); }
 .svc-icon { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: none; }
@@ -104,7 +105,7 @@
 .pick-col { width: 34px; padding-left: 4px !important; padding-right: 0 !important; }
 .pick-box {
   appearance: none; -webkit-appearance: none; width: 16px; height: 16px; flex: none;
-  border: 1px solid var(--line-2); border-radius: 4px; background: #0b0e13;
+  border: 1px solid var(--line-2); border-radius: 4px; background: #ffffff;
   display: inline-grid; place-items: center; cursor: pointer; transition: border-color .15s, background .15s;
 }
 .pick-box:hover { border-color: var(--text-3); }
@@ -122,7 +123,7 @@
   position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60;
   display: flex; align-items: center; gap: 12px; padding: 10px 14px;
   border: 1px solid var(--line-2); border-radius: 12px;
-  background: rgba(10, 14, 19, .96); backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, .96); backdrop-filter: blur(10px);
   box-shadow: 0 18px 50px rgba(0, 0, 0, .5); max-width: calc(100vw - 24px);
 }
 .pick-bar-chips { display: flex; gap: 6px; overflow-x: auto; max-width: 44vw; scrollbar-width: none; }
@@ -154,3 +155,5 @@
 .coverage-btn { min-height: 32px; }
 }
 
+
+}
