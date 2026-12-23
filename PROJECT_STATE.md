@@ -5,7 +5,7 @@
 
 ## 1. 当前线上状态
 
-- 版本：**v0.3.34**（英雄区榜单标题动态化：已评分不足 5 家时显示「已评分 N / 总数」，不再固定写「此刻前 5」）
+- 版本：**v0.4.0**（全新视觉世界 v3「瑞士年鉴 / Swiss Yearbook」：纯白纸面、Archivo 900 大字、墨色发丝线、信号红；`web/src/styles/swiss.css`；详见 DESIGN.md）
 - 仓库：https://github.com/MHOOAPI/relayradar（public，main 受分支保护）
 - 本地栈：`docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d`，镜像来自 GHCR
 - 访问：https://localhost/（自签证书）、http://localhost:8088/
