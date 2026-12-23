@@ -1,129 +1,130 @@
 ---
 name: RelayRadar
-description: 独立监测大模型 API 中转站的实时年鉴 — 纯白纸面、墨色细线、一个信号红
+description: 独立监测大模型 API 中转站的实时仪表 — 极夜石墨，一点薄荷信号
 colors:
-  paper: "#ffffff"
-  paper-warm: "#f6f5ef"
-  paper-sunk: "#f4f2ea"
-  ink: "#0b0b0a"
-  ink-2: "#3f3d37"
-  ink-3: "#625e55"
-  rule: "#d9d5c8"
-  rule-soft: "#ece9df"
-  signal-red: "#d92d18"
-  ok-green: "#0a6b47"
-  warn-amber: "#9a5600"
-  outage-red: "#cf2c1a"
+  night: "#07080a"
+  night-2: "#0a0c0f"
+  surface: "#0d1014"
+  surface-raised: "#13161c"
+  line: "rgba(255,255,255,0.07)"
+  line-strong: "rgba(255,255,255,0.13)"
+  ink: "#edf0f4"
+  ink-muted: "#a2abba"
+  ink-faint: "#74808f"
+  mint: "#6fe6bd"
+  warn: "#e8b56b"
+  outage: "#ff7272"
+  info: "#86a8ff"
 typography:
   display:
-    fontFamily: "Archivo, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "clamp(46px, 5.4vw, 84px)"
-    fontWeight: 900
-    lineHeight: 0.98
-    letterSpacing: "-0.06em"
+    fontFamily: "Geist, Inter, SF Pro Display, PingFang SC, Microsoft YaHei, sans-serif"
+    fontSize: "clamp(40px, 4.8vw, 66px)"
+    fontWeight: 500
+    lineHeight: 1.06
+    letterSpacing: "-0.04em"
   page-title:
-    fontFamily: same
-    fontSize: "clamp(36px, 3.4vw, 52px)"
-    fontWeight: 900
-    letterSpacing: "-0.055em"
+    fontSize: "clamp(34px, 3vw, 46px)"
+    fontWeight: 600
+    letterSpacing: "-0.045em"
   panel-title:
-    fontSize: "18px"
-    fontWeight: 820
-    letterSpacing: "-0.03em"
+    fontSize: "17px"
+    fontWeight: 600
+    letterSpacing: "-0.025em"
   body:
-    fontFamily: "Archivo, Helvetica Neue, Arial, PingFang SC, Microsoft YaHei, sans-serif"
-    fontSize: "14px"
+    fontFamily: "Geist, Inter, SF Pro Text, PingFang SC, Microsoft YaHei, sans-serif"
+    fontSize: "13.8px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.62
   numeral:
-    fontFamily: "JetBrains Mono, IBM Plex Mono, Cascadia Code, monospace"
+    fontFamily: "JetBrains Mono, Cascadia Code, Consolas, monospace"
     feature: "tnum"
 rounded:
-  everything: "0px (only dots, rings and spinners are round)"
+  sm: "9px"
+  md: "14px"
+  lg: "20px"
+  pill: "999px"
 spacing:
   xs: "8px"
   sm: "12px"
   md: "16px"
   lg: "24px"
   xl: "32px"
-  section: "44–56px"
+  section: "48–84px"
 components:
   button-primary:
-    backgroundColor: "{colors.signal-red}"
-    textColor: "#ffffff"
-    rounded: "0"
-    height: "46px"
+    backgroundColor: "linear-gradient(180deg, #8cf0d0, #55d7ad)"
+    textColor: "#04241a"
+    rounded: "{rounded.sm}"
+    height: "44px"
   button-default:
-    backgroundColor: "{colors.paper}"
-    border: "1px solid {colors.ink}"
+    backgroundColor: "rgba(255,255,255,0.04)"
+    border: "1px solid rgba(255,255,255,0.11)"
     textColor: "{colors.ink}"
-    rounded: "0"
+    rounded: "{rounded.sm}"
   panel:
-    backgroundColor: "{colors.paper}"
-    border: "1px solid {colors.rule}, top 2px solid {colors.ink}"
-    rounded: "0"
-  table-head:
-    color: "{colors.ink-3}"
-    borderBottom: "1px solid {colors.ink}"
-    textTransform: "uppercase"
-    letterSpacing: "0.07em"
-  status-ok:
-    color: "{colors.ok-green}"
-  status-warn:
-    color: "{colors.warn-amber}"
-  status-bad:
-    color: "{colors.outage-red}"
+    backgroundColor: "linear-gradient(180deg, rgba(20,24,30,.78), rgba(11,13,17,.92))"
+    border: "1px solid rgba(255,255,255,.07)"
+    rounded: "{rounded.lg}"
+    shadow: "0 30px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.045)"
+  hero-board:
+    backgroundColor: "linear-gradient(180deg, rgba(22,26,33,.86), rgba(12,14,18,.92))"
+    border: "1px solid rgba(255,255,255,.085)"
+    rounded: "{rounded.lg}"
+    shadow: "0 34px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07)"
+  chip-active:
+    backgroundColor: "rgba(111,230,189,.10)"
+    border: "1px solid rgba(111,230,189,.30)"
+    textColor: "{colors.mint}"
 ---
 
-# RelayRadar · 视觉世界 v3 — 瑞士年鉴
+# RelayRadar · 视觉世界 v4 — Graphite（极夜石墨）
 
-2026 年把深色「监测仪表台」整个换掉。新世界是**一本瑞士统计年鉴**：纯白纸面、墨色瑞士国际主义无衬线大字、发丝线分栏、表格即内容，唯一的高饱和色是信号红。
+> v3「瑞士年鉴」是一次失败的方向（白纸+粗黑+大红显得像海报、不高级），已撤回。
+> 现在是回到深色仪表台，但把它做得更安静、更松、更有层次。
 
 ## 它是什么
 
-- **纸**：纯白底 `#ffffff`，次级面 `#f6f5ef` / `#f4f2ea`；没有渐变、没有玻璃、没有发光。
-- **墨**：文字 `#0b0b0a`，次级 `#3f3d37`，弱墨 `#625e55`；线 `#d9d5c8`，强调线是墨黑。
-- **一个红**：`#d92d18`（对白 4.84:1）。它只做品牌强调：主行动、当前态下划线、标题里的关键短语、关键价格、雷达 blip。
-- **状态色**：OK 绿 `#0a6b47`、警示琥珀 `#9a5600`、故障红 `#cf2c1a` 只表达状态，不表达品牌。
-- **形**：全部直角。只有点、环、spinner 是圆。没有圆角卡片，没有投影（`box-shadow: none`），没有模糊玻璃。
-- **字**：Archivo（拉丁与数字，自托管 `/fonts/archivo-latin*.woff2`）+ 系统中文无衬线（PingFang SC / Microsoft YaHei）。大标题 900、行高 0.98–1.02、字距 −0.04 至 −0.06em；数据与数字等宽等宽数字；小标签 10.5px 大写、字距 0.07–0.16em。
-- **线**：页面用 1px 发丝线分栏；区块顶部 2–4px 墨线；表头下 1px 墨线；行间 1px 浅线；不再用卡片浮层区分信息。
+- **地**：`#07080a` 近黑，上面两池极淡的极光：右上薄荷 7.5% 透明、左下冷蓝 4.5% 透明；原来的网格线压到 50% 透明。
+- **面**：面板不是纯色块，而是 `linear-gradient(180deg, rgba(20,24,30,.78), rgba(11,13,17,.92))` 的玻璃片，1px 白 7% 描边、20px 圆角、内顶高光 1px、外面深阴影。层级来自光而不是线。
+- **字**：Latn 与数字是自托管 **Geist**（400–900 variable，`/fonts/geist-latin*.woff2`），中文系统 PingFang / 微软雅黑。H1 是 **500 字重**的大字（不是 900），`clamp(40–66px)`，字距 −0.04em；中文大字在轻字重时立刻显得贵。
+- **色**：只一个信号色——薄荷 `#6fe6bd`（比原来的霓虹绿更灰、更柔）。用在：hero 的关键短语「掺了水」、主 CTA、雷达 blip、价格、score 条、激活态。琥珀只做警告、红只做故障。
+- **形**：圆角回来了但更克制：按钮 10、卡片 14–16、面板 20、chip 999。阴影都带 blur 与偏移，没有 0 偏移彩光晕。
 
 ## 结构
 
-- **报头**：最上一条黑底数据条（DEMO · 日期 · 526 站点 · 1,110 分组 · 探针数 · 方法版本），下接白底 72px 报头：粗体 RelayRadar 字标 + 小号中文副标，主导航文字加粗，当前项 3px 红下划线。搜索/登录/提交站点为方角墨线按钮。
-- **首页头版**：左 900 字重两行大标题（第二行「掺了水，看数据。」变红），下接一行说明、红主按钮 + 描边次按钮、公式行、三条信任声明。右侧是墨线矩形「此刻前 5」表：4px 黑顶线，行内细线，站点、分数、价格三列。背景是一张墨线雷达圆图（细环、刻度、红/琥珀/灰 blip），去掉扫描扇面与光晕。
-- **所有内页页头**：下缘 1px 墨线；H1 clamp(36–52px)/900；副文案 13.5px；面包屑 10.5px 大写。
-- **面板**：无圆角，顶 2px 墨线 + 1px 浅边；表格式信息优先横向发丝线而不是卡片。H2 18–22px，字距 −0.03em。
-- **工具栏**：筛选 chip 是方角描边小标签，选中 = 墨黑实底白字；视图切换同样是黑白方块开关。
-- **数据表**：表头大写小字，表头下 1px 墨线；行间浅线；悬停 `#f4f2ea`；数字 tabular；可用率条、分数条、价格位置条用墨黑（警示琥珀/故障红除外）；雷达 blip 与价格用红。
-- **站点档案**：4px 墨顶线 + 4px 红线强调当前 tab（黑底白字）；五张成绩卡是顶部 2px 墨线的方角面板；构成条墨黑。
-- **页脚**：一整块墨黑 colophon，白字、浅灰栏目标题、红色 hover 下划线。
-- **指南封面**：保留生成的深色雷达图，作为白纸年鉴里的暗色图版（1px 墨边）。404 仍是透明断线雷达插画。
-- **成本估算器**：顶部 4px 墨线表单；最低价摘要块左侧 6px 红条；表格同榜单规则。
+- **报头**：透明顶栏 + 毛玻璃吸顶（`rgba(7,8,10,.72)` + `blur(18px) saturate(150%)`），底线 1px 白 6%。Wordmark 15px/650；导航小胶囊，激活是薄荷 10% 底 + 1px 薄荷边。搜索框/按钮玻璃描边。
+- **Hero**：`padding 78/54`，左右两栏。左侧：大标题（500 字重）、16.5px 正文、44px 高的主按钮（薄荷渐变、深绿字、柔光投影）与玻璃次按钮、公式行、信任条。右侧：「此刻前 5」玻璃板，34px 深阴影 + 内顶高光 + 20px 圆角，行 hover 透明 4.5%。
+- **背景雷达**：薄荷细环（20%/12%/6% 透明），薄荷锥形扫描（18%），blip 用薄荷/琥珀/灰，带 12px 光晕。
+- **面板**：`panel-head` 20/24px padding、17px 600 标题、底部 1px 白 6%；`panel-foot` 12/24。
+- **表格**：表头大写 10.5px 字距 0.08em、白 2% 底、底部 1px 白 7%；行底白 4.5%；hover 白 2.8%；数字等宽 tabular。
+- **数据条**：薄荷渐变（`#3fbf99 → #8df0d0`），背景白 7%。警告/故障保留琥珀/红。
+- **目录 / 卡片**：白 2.5% 玻璃卡，14px 圆角，hover 边框转薄荷 25%。指南封面保留生成的深色图版，12px 圆角、白 8% 边。
+- **页脚**：`#040507` 底 + 白 6% 顶线，安静 colophon。
+- **成本估算器**：20px 圆角玻璃表单；摘要块左 6px 薄荷边、薄荷 8% 渐变底。
+- **空状态**：保留透明 404 雷达插画、仪表缩略图。
 
 ## 规则
 
-1. **No Shadow, No Gradient, No Glass.** 任何浮层深度用线与留白，不用阴影/模糊/渐变。类别与状态用颜色、字重、线。
-2. **One Red.** 红是品牌与关键数字；OK 状态永远是绿，警示是琥珀，故障是红（仅状态标签本身）。大块红底只用于主按钮与极少的强调块。
-3. **Rules Do the Grouping.** 先加一条线再加留白，不加圆角盒子。不要把卡片放进卡片。
-4. **Big Type Earns the Page.** H1 900 字重可以压过任何装饰；不要在 H1 上面加 kicker/eyebrow。
-5. **Numerals Are Tabular.** 所有分数、价格、百分比用等宽数字并对齐右。
-6. **Square Everything.** 除点/环/加载圈之外全部直角。
-7. **Quiet Grid.** 雷达是唯一的插图性元素；没有装饰性网格、扫描线或光晕。
+1. **Light, Not Lines.** 深度靠顶高光 + 大范围软阴影 + 渐变面；1px 线只做边界提示，不做主要分隔。
+2. **One Mint.** 薄荷只出现在关键短语、主按钮、live/正常信号、关键数字与激活态；别拿它铺大面积背景。
+3. **Weight 500 for Display.** 中文大标题最大 500 字重；靠字号与留白压场，而不是 900 字重。
+4. **No Pure White Surfaces.** 面板永远是带一点点透明的石墨渐变；白只用文字。
+5. **Radii Are Quiet.** 9–20px；chip 全圆。不要 0px 直角世界，也不要 30px 软糖。
+6. **Motion Is Slow.** 150–400ms、缓出；不出现弹跳或连串入场。
+7. **Status Only Rule.** 琥珀/红只表状态；ok 用薄荷或柔绿。
 
-## 与旧世界的对照（不要再回去）
+## 与 v3（失败）对照
 
-| 旧（深色仪表台 v2） | 新（瑞士年鉴 v3） |
+| v3 瑞士年鉴（已撤回） | v4 Graphite |
 |---|---|
-| 近黑底 + 信号绿 + 发光/玻璃 | 纯白纸 + 墨黑 + 信号红 |
-| 圆角卡片、软阴影、渐变 | 直角、发丝线、平涂 |
-| Inter 系统无衬线、小标题 | Archivo 900 大标题、大写标签 |
-| 雷达带扫描扇面与光晕 | 墨线雷达、静默 blip |
+| 纯白底 + 大红大黑 | 近黑石墨 + 单薄荷 |
+| 全直角、发丝线 | 9–20px 圆角、玻璃与柔光 |
+| 900 字重大黑体 | Geist + 500 字重大字 |
+| 无阴影无渐变 | 渐变面、内高光、深软阴影 |
 
 ## 技术
 
-- 新世界由 `web/src/styles/swiss.css` 承载，导入于 `main.tsx` 最后，未分层，压过所有 legacy CSS。
-- 旧 CSS 文件整包进 `@layer base { … }`（`styles.css` 与 `styles/*.css`），保证 page-level CSS 懒加载之后也不会盖过主题。
-- 令牌在 `swiss.css :root`（`--paper/--ink/--rule/--signal/--ok …`）与 legacy `--bg/--panel/--text/--accent` 两套并存；改颜色时同步两处。
-- 字体：`web/public/fonts/archivo-latin.woff2` + `archivo-latin-ext.woff2`；CJK 走系统。
+- `web/src/styles/graphite.css` 是未分层主题，导入于 `main.tsx` 最后；旧 CSS 全部包在 `@layer base`，保证不分先后。
+- 令牌在 graphite.css `:root` 覆盖；旧的 `--bg/--panel/--accent/--surface-card…` 同名接管。
+- 字体 `/fonts/geist-latin.woff2` `geist-latin-ext.woff2`（`font-weight: 100 900`）。
+- 已删：`swiss.css`、`/fonts/archivo-*`、`/fonts/noto-sans-sc-*`。
